@@ -3,8 +3,8 @@
 **Submission Header:** Problem 1 – High-Precision Bond Pricing Engine  
 **Candidate Name:** Saksham Agarwal  
 **Institution & Roll Identifier:** VIT Bhopal | 23BCE11216  
-**GitHub Repository Link:** [Your GitHub Repository URL]  
-**Target Commit Hash:** [Exact 7-to-40 character Commit SHA]  
+**GitHub Repository Link:** https://github.com/saksham-dev07/yubi-challenge-bond-pricing-main  
+**Target Commit Hash:** 2ee27c8334e462e7b3bf31148eb381ef3508dacc  
 
 ---
 
