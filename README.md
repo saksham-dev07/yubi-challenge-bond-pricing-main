@@ -39,10 +39,22 @@ PYTHONPATH=src python -m uvicorn yubi_bond_engine.api:app --host 0.0.0.0 --port 
 ```
 Open `http://localhost:8000/` for the pricing & clearing workbench, or `http://localhost:8000/docs` for the OpenAPI docs.
 
+## Workbench Preview
+
+**G-Sec Pricing & Demand Clearing (`IN-GSEC 7.18% 2033`):**
+![G-Sec Pricing and Clearing Workbench](assets/workbench-gsec.png)
+
+**Monthly Puttable NCD with Active Ex-Dividend Negative Accrued (`NBFC Puttable 2028`):**
+![Puttable Monthly Ex-Dividend View](assets/workbench-puttable.png)
+
+**Floating Rate Note Forward Resets with Cap/Floor (`FRN Cap/Floor 2029`):**
+![FRN Cap and Floor Cash-Flow Schedule](assets/workbench-frn.png)
+
 ## Repository Layout
 
 - `src/yubi_bond_engine/` — Core modules (`conventions.py`, `decimal_math.py`, `models.py`, `schedule.py`, `market_data.py`, `pricer.py`, `batch_engine.py`, `elasticity.py`, `workbench.py`, `api.py`, `cli.py`)
 - `tests/` — Unit, edge-case, API, and invariant tests (`test_conventions.py`, `test_schedule.py`, `test_pricer.py`, `test_elasticity.py`, `test_invariants.py`, `test_api.py`)
 - `data/sample_portfolio.json` — Sample portfolio of 8 bond structures, sovereign curve, and demand scenarios
+- `assets/` — Workbench UI screenshots (`workbench-gsec.png`, `workbench-puttable.png`, `workbench-frn.png`)
 - `Dockerfile`, `pyproject.toml`, `requirements.txt`, `Makefile` — Pinned dependencies and container setup
 - `SUBMISSION.md` — Technical write-up (<= 800 words)
