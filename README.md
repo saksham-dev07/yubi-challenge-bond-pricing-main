@@ -2,7 +2,7 @@
 
 Bond pricing, cash-flow schedule, yield-curve, and demand-clearing engine built for Problem 1 of the Yubi Engineering Campus Challenge.
 
-## How It Works
+## Architectural Execution Flow
 
 1. `models.py` validates bond term sheets (`BondSpec`), curves (`MarketCurve`), and demand schedules (`DemandSpec`) with Pydantic v2.
 2. `conventions.py` & `schedule.py` handle 7 day-count rules, 5 business-day roll rules, EOM preservation, stubs, step-up coupons, FRN cap/floors, amortization, and ex-dividend shut periods.
@@ -42,19 +42,23 @@ Open `http://localhost:8000/` for the pricing & clearing workbench, or `http://l
 ## Workbench Preview
 
 **G-Sec Pricing & Demand Clearing (`IN-GSEC 7.18% 2033`):**
-![G-Sec Pricing and Clearing Workbench](assets/workbench-gsec.png)
+![G-Sec Pricing and Clearing Workbench](.github/assets/workbench-gsec.png)
 
 **Monthly Puttable NCD with Active Ex-Dividend Negative Accrued (`NBFC Puttable 2028`):**
-![Puttable Monthly Ex-Dividend View](assets/workbench-puttable.png)
+![Puttable Monthly Ex-Dividend View](.github/assets/workbench-puttable.png)
 
 **Floating Rate Note Forward Resets with Cap/Floor (`FRN Cap/Floor 2029`):**
-![FRN Cap and Floor Cash-Flow Schedule](assets/workbench-frn.png)
+![FRN Cap and Floor Cash-Flow Schedule](.github/assets/workbench-frn.png)
 
 ## Repository Layout
 
-- `src/yubi_bond_engine/` — Core modules (`conventions.py`, `decimal_math.py`, `models.py`, `schedule.py`, `market_data.py`, `pricer.py`, `batch_engine.py`, `elasticity.py`, `workbench.py`, `api.py`, `cli.py`)
-- `tests/` — Unit, edge-case, API, and invariant tests (`test_conventions.py`, `test_schedule.py`, `test_pricer.py`, `test_elasticity.py`, `test_invariants.py`, `test_api.py`)
-- `data/sample_portfolio.json` — Sample portfolio of 8 bond structures, sovereign curve, and demand scenarios
-- `assets/` — Workbench UI screenshots (`workbench-gsec.png`, `workbench-puttable.png`, `workbench-frn.png`)
-- `Dockerfile`, `pyproject.toml`, `requirements.txt`, `Makefile` — Pinned dependencies and container setup
-- `SUBMISSION.md` — Technical write-up (<= 800 words)
+```text
+yubi-challenge-bond-pricing-main/
+├── README.md        # Architectural execution flow and run commands
+├── SUBMISSION.md    # Problem definition, approach, and engineering write-up
+├── Dockerfile       # Production container definition (+ pyproject.toml / requirements.txt)
+├── Makefile         # One-command `make run` execution routine
+├── data/            # Sample portfolio, sovereign curve, and demand schedules
+├── src/             # Modular engine codebase (yubi_bond_engine)
+└── tests/           # Unit, edge-case, API, and invariant test suites
+```
